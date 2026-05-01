@@ -293,7 +293,10 @@ Tareas que debes hacer ahora:
 
 No archives todavía. Solo deja el cambio listo para revisión.
 
-# Prompt 9: Durante la implementación hublo problemas con la tarea de upload. Así que he realizado meta prompting con chatGPT para que revise el estado y la implemente
+# Prompt 9: ejecuto el comando /commit para obtener el texto de los cambios
+/commit
+
+# Prompt 10: Durante la implementación hublo problemas con la tarea de upload. Así que he realizado meta prompting con chatGPT para que revise el estado y la implemente
 Quiero completar las tareas pendientes 2.1 y 2.2 del cambio OpenSpec `add-candidate`, relativas a `/upload`, antes de archivar.
 
 Contexto:
@@ -388,3 +391,12 @@ Informe final requerido:
 
 Importante:
 Si durante la implementación detectas que `/upload` requiere decisiones de arquitectura no documentadas, detente antes de hacer cambios grandes y explícame las opciones.
+
+# prompt 11: Una vez revisada la implementación de la tarea y finalizadas las pruebas ejecuto el comando /commit
+/commit
+
+# Prompt 12: archivo la propuesta add-candidate
+/openspec-archive-change  add-candidate
+
+# Prompt 13: se ejecuta commit para obtener mensaje para el commit de git
+/commit
