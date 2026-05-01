@@ -1,0 +1,60 @@
+schema: spec-driven
+
+context: |
+  Project: LTI (Learning Tracking Initiative) / ATS-style talent tracking system.
+
+  Primary documentation sources (consult these before proposing/designing/implementing):
+  - docs/base-standards.mdc: core engineering rules (TDD, type safety, incremental changes, English-only artifacts).
+  - docs/backend-standards.mdc: backend stack, architecture, testing, database patterns.
+  - docs/frontend-standards.mdc: frontend stack, UI/UX conventions, testing.
+  - docs/documentation-standards.mdc: documentation update process and English-only documentation rules.
+  - docs/api-spec.yml: OpenAPI 3.0 contracts (endpoints and schemas).
+  - docs/data-model.md: domain/data model (entities, fields, relationships, ER diagram).
+  - docs/development_guide.md: local setup, environment variables, Prisma workflows, test commands.
+
+  High-level architecture and stack:
+  - Frontend: React (Create React App) with TypeScript; UI uses Bootstrap / React-Bootstrap; routing with React Router; HTTP via Axios.
+  - Backend: Node.js + TypeScript + Express; Domain-Driven Design (DDD) with layered structure (domain/application/presentation); Prisma ORM.
+  - Database: PostgreSQL (typically via Docker Compose); schema managed with Prisma migrations.
+  - API: REST; contracts defined in docs/api-spec.yml and must stay consistent with implementation.
+  - Testing: Backend uses Jest with strict coverage thresholds (see backend standards). Frontend uses Jest (CRA) + Cypress for E2E (see frontend standards).
+
+  Data model (domain scope):
+  - Core entities include Candidate, Education, WorkExperience, Resume, Company, Employee, InterviewType, InterviewFlow, InterviewStep, Position, Application, Interview.
+  - Relationships and constraints are documented in docs/data-model.md; API schemas mirror this in docs/api-spec.yml.
+
+  Global conventions (must follow):
+  - All technical artifacts in English (code, docs, schemas, errors, logs).
+  - Prefer small, incremental changes and TDD for new behavior.
+  - Keep API docs and data model docs updated when changes affect them.
+
+  Notes / gaps to document:
+  - The documentation contains differing localhost ports between README and docs/development_guide.md; align and document the single source of truth for dev ports.
+  - Database/environment variable examples exist; ensure secret handling expectations are clearly documented (never commit real secrets).
+
+rules:
+  proposal:
+    - Base all proposals on the existing stack and constraints in docs/*.md*; do not introduce new technologies unless explicitly required by the user story.
+    - Include the impacted areas (backend/frontend/api/data/docs) and list which docs must be updated if the proposal is implemented.
+    - When proposing API or data changes, cross-check docs/api-spec.yml and docs/data-model.md and call out any contract/model impacts.
+    - Keep proposals concise, structured, and written in English.
+
+  design:
+    - Follow the documented backend architecture (DDD + layered structure) from docs/backend-standards.mdc; keep domain logic isolated from infrastructure concerns.
+    - Treat docs/api-spec.yml as the API contract source of truth; designs must respect existing request/response shapes and error patterns.
+    - Treat Prisma schema as the database structure source of truth (see docs/backend-standards.mdc); designs that change data must include migration considerations.
+    - Ensure designs mention validation rules and invariants when they exist in docs/data-model.md and the OpenAPI schemas.
+    - If documentation conflicts are discovered, note them explicitly and prefer resolving the conflict by updating the docs as part of the change.
+
+  specs:
+    - Write specs in English and derive requirements from docs/api-spec.yml (contracts) and docs/data-model.md (entities/relationships/constraints).
+    - Include happy paths, validation failures, and error scenarios aligned with backend standards and API error response conventions.
+    - For frontend-facing features, include UX expectations and testability guidance aligned with docs/frontend-standards.mdc.
+    - Reference setup/test commands and environment requirements from docs/development_guide.md when relevant.
+
+  tasks:
+    - Break work into small, sequential tasks that can be implemented with TDD and verified with the project test tooling.
+    - For backend tasks: include updates to controllers/services/repositories as appropriate to the layered architecture, plus Jest tests and coverage expectations.
+    - For frontend tasks: include component/service changes plus appropriate unit/E2E tests (Jest/Cypress) when behavior is user-facing.
+    - When tasks affect API or data, include explicit doc update tasks for docs/api-spec.yml and/or docs/data-model.md, and follow docs/documentation-standards.mdc.
+    - Do not change files under openspec/changes/ or openspec/specs/ unless the user explicitly requests it.

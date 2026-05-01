@@ -1,0 +1,125 @@
+.CreateCandidate {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.CreateCandidate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.CreateCandidate-title {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.CreateCandidate-subtitle {
+  margin: 6px 0 0;
+  color: rgba(230, 237, 247, 0.75);
+}
+
+.Card-hint {
+  margin: 6px 0 0;
+  color: rgba(230, 237, 247, 0.7);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.Grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.Field--full {
+  grid-column: 1 / -1;
+}
+
+.Field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.Field-label {
+  font-size: 12px;
+  color: rgba(230, 237, 247, 0.7);
+}
+
+.Field-error {
+  font-size: 12px;
+  color: #ff8a8a;
+}
+
+.InlineError {
+  margin: 10px 0 0;
+  color: #ff8a8a;
+  line-height: 1.4;
+}
+
+.Input {
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6edf7;
+  outline: none;
+}
+
+.Input:focus {
+  border-color: rgba(85, 194, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(85, 194, 255, 0.12);
+}
+
+.SectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.List {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ListItem {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.Row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.Row--right {
+  justify-content: flex-end;
+}
+
+.Footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 0 24px;
+}
+
+@media (max-width: 720px) {
+  .Grid {
+    grid-template-columns: 1fr;
+  }
+}
+

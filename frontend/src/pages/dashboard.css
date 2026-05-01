@@ -1,0 +1,66 @@
+.Dashboard {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.Dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.Dashboard-title {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.Dashboard-subtitle {
+  margin: 6px 0 0;
+  color: rgba(230, 237, 247, 0.75);
+}
+
+.Card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.Card-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.Card-body {
+  margin: 0;
+  color: rgba(230, 237, 247, 0.8);
+  line-height: 1.5;
+}
+
+.Button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6edf7;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.Button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.Button--primary {
+  background: linear-gradient(90deg, #2f7cf6, #55c2ff);
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #061427;
+}
+

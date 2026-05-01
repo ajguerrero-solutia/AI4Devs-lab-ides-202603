@@ -1,24 +1,42 @@
-import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import { useMemo, useState } from 'react';
+import { Dashboard } from './pages/Dashboard';
+import { CreateCandidatePage } from './pages/CreateCandidatePage';
+import { CreateCandidateSuccess } from './pages/CreateCandidateSuccess';
+
+type ViewState =
+  | { name: 'dashboard' }
+  | { name: 'createCandidate' }
+  | { name: 'createCandidateSuccess'; candidateId: number };
 
 function App() {
+  const [view, setView] = useState<ViewState>({ name: 'dashboard' });
+
+  const content = useMemo(() => {
+    if (view.name === 'dashboard') {
+      return <Dashboard onAddCandidate={() => setView({ name: 'createCandidate' })} />;
+    }
+
+    if (view.name === 'createCandidate') {
+      return (
+        <CreateCandidatePage
+          onCancel={() => setView({ name: 'dashboard' })}
+          onSuccess={(candidateId) => setView({ name: 'createCandidateSuccess', candidateId })}
+        />
+      );
+    }
+
+    return (
+      <CreateCandidateSuccess
+        candidateId={view.candidateId}
+        onBackToDashboard={() => setView({ name: 'dashboard' })}
+      />
+    );
+  }, [view]);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className="App-shell">{content}</div>
     </div>
   );
 }
