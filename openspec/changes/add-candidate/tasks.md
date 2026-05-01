@@ -9,8 +9,8 @@
 
 ## 2. Backend: Resume upload integration (if required for UX)
 
-- [ ] 2.1 Confirm `/upload` behavior matches `docs/api-spec.yml` (PDF/DOCX, max 10MB) and define how the returned `filePath`/`fileType` maps to resume persistence
-- [ ] 2.2 Add tests for upload constraints and error handling (if upload is part of the backend scope)
+- [x] 2.1 Confirm `/upload` behavior matches `docs/api-spec.yml` (PDF/DOCX, max 10MB) and define how the returned `filePath`/`fileType` maps to resume persistence
+- [x] 2.2 Add tests for upload constraints and error handling (if upload is part of the backend scope)
 
 ## 3. Frontend: UI entry point and form
 

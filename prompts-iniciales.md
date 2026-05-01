@@ -292,3 +292,99 @@ Tareas que debes hacer ahora:
    - Recomendación final: listo/no listo para archivar.
 
 No archives todavía. Solo deja el cambio listo para revisión.
+
+# Prompt 9: Durante la implementación hublo problemas con la tarea de upload. Así que he realizado meta prompting con chatGPT para que revise el estado y la implemente
+Quiero completar las tareas pendientes 2.1 y 2.2 del cambio OpenSpec `add-candidate`, relativas a `/upload`, antes de archivar.
+
+Contexto:
+- Ya hay un commit previo con la implementación de `add-candidate`.
+- `POST /candidates` ya funciona y tiene tests.
+- `/upload` está definido en `docs/api-spec.yml`, pero actualmente no está implementado en backend.
+- El objetivo ahora es implementar `/upload` de forma mínima, segura y alineada con la spec, sin modificar innecesariamente el resto del cambio.
+
+Antes de tocar código:
+1. Revisa:
+   - `openspec/changes/add-candidate/tasks.md`
+   - `openspec/changes/add-candidate/proposal.md`
+   - `openspec/changes/add-candidate/design.md`, si existe
+   - specs dentro de `openspec/changes/add-candidate/specs/`
+   - `docs/api-spec.yml`
+   - backend actual
+   - frontend actual
+   - tests existentes
+2. Confirma exactamente qué exige la spec para `POST /upload`.
+3. Confirma si ya existe alguna convención del proyecto para subida de archivos, almacenamiento, rutas estáticas o validación.
+4. Si hay ambigüedad importante, no inventes arquitectura compleja: implementa la opción mínima compatible con la spec.
+
+Alcance permitido:
+- Implementar endpoint backend `POST /upload`.
+- Aceptar `multipart/form-data`.
+- Campo requerido: `file`.
+- Permitir solo PDF y DOCX.
+- Tamaño máximo: 10MB.
+- Responder con `{ filePath, fileType }`.
+- Devolver 400 para:
+  - archivo ausente
+  - tipo no permitido
+  - tamaño superior al máximo
+- Devolver 500 para errores internos controlados.
+- Añadir tests backend para `/upload`.
+- Añadir dependencia backend solo si es necesaria, por ejemplo `multer`.
+- Añadir configuración de almacenamiento local si no existe otra convención.
+- Añadir `.gitignore` para archivos subidos si corresponde.
+- Actualizar `openspec/changes/add-candidate/tasks.md` solo cuando haya evidencia real.
+
+Restricciones:
+- No modifiques el contrato de `POST /candidates` salvo que sea estrictamente necesario.
+- No cambies el modelo de datos salvo que la spec lo exija explícitamente.
+- No modifiques frontend salvo que sea imprescindible para que el flujo existente funcione.
+- No añadas subida real de archivos al formulario frontend salvo que ya esté especificado en las tareas.
+- No implementes lectura pública de archivos ni descarga de CV si no está especificado.
+- No crees autenticación/autorización nueva.
+- No uses servicios externos de almacenamiento.
+- No subas archivos reales al repositorio.
+- No hagas cambios destructivos.
+- No archives el cambio todavía.
+
+Requisitos técnicos de seguridad:
+- No usar el nombre original del archivo directamente como ruta final sin sanitizar.
+- Evitar path traversal.
+- Validar extensión y MIME type.
+- Limitar tamaño a 10MB.
+- Usar nombres de archivo únicos.
+- Guardar en una carpeta controlada, por ejemplo `backend/uploads/`, solo si no existe otra convención.
+- Asegurar que los archivos subidos no se versionan en Git.
+- Mantener tests aislados: los tests deben limpiar cualquier archivo temporal que creen.
+
+Plan de trabajo:
+1. Inspecciona el backend y decide dónde encaja `/upload`.
+2. Implementa la ruta `POST /upload`.
+3. Añade tests backend para:
+   - subida válida PDF
+   - subida válida DOCX
+   - ausencia de archivo
+   - tipo no permitido
+   - tamaño superior a 10MB, si es viable
+   - error interno, si es viable sin sobrecomplicar
+4. Ejecuta:
+   - backend `npm test`
+   - backend `npm run build`
+   - frontend `npm test`
+   - frontend `npm run build`
+5. Si hay Cypress configurado y procede, ejecuta:
+   - frontend `npx cypress run`
+6. Marca como completadas 2.1 y 2.2 en `openspec/changes/add-candidate/tasks.md` solo si los tests y build pasan.
+7. Dame un informe final.
+
+Informe final requerido:
+- Archivos creados/modificados.
+- Dependencias añadidas.
+- Comandos ejecutados y resultados.
+- Evidencia de que `/upload` cumple `docs/api-spec.yml`.
+- Evidencia de tests para `/upload`.
+- Estado final de `tasks.md`.
+- Riesgos o limitaciones.
+- Recomendación final: listo/no listo para archivar.
+
+Importante:
+Si durante la implementación detectas que `/upload` requiere decisiones de arquitectura no documentadas, detente antes de hacer cambios grandes y explícame las opciones.

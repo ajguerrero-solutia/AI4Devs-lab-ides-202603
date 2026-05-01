@@ -1,6 +1,7 @@
 import express, { type Express } from 'express';
 import type { PrismaClient } from '@prisma/client';
 import { candidatesRouter } from './routes/candidatesRouter';
+import { uploadRouter } from './routes/uploadRouter';
 import { errorMiddleware } from './middleware/errorMiddleware';
 
 export type AppDependencies = {
@@ -19,6 +20,7 @@ export function createApp(deps: AppDependencies): Express {
   });
 
   app.use('/candidates', candidatesRouter());
+  app.use('/upload', uploadRouter());
 
   app.use(errorMiddleware);
 
